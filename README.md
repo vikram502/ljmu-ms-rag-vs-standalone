@@ -1,1 +1,71 @@
-# ljmu-ms-rag-vs-standalone
+# Graph-RAG Scaling Thesis: Factual Grounding at Web-Scale
+
+This repository contains the experimental framework, codebase, and results for the MSc AI/ML thesis: **"Scaling Graph-RAG: Controlled Comparisons of Factual Grounding vs. Standalone Generative AI at 5M Passages."**
+
+## 🚀 Overview
+The project evaluates a **Graph-enhanced Retrieval-Augmented Generation (Graph-RAG)** system against a **Standalone LLM baseline (Chain-of-Thought)** across 5 million Wikipedia passages. 
+
+### Key Findings:
+- **Hallucination Reduction:** Graph-RAG achieved a statistically significant reduction in hallucination frequency ($p < 0.001$).
+- **Graph Noise Hypothesis:** Performance at the 5M scale is optimized at $k=3, d=1$; increasing retrieval depth beyond this introduces "entity noise" that degrades accuracy.
+- **Accuracy-Grounding Trade-off:** While standalone models win on guessable comparison questions, Graph-RAG provides superior grounding for complex multi-hop "bridge" queries.
+
+---
+
+## 📁 Repository Structure
+
+### Core Systems
+- `system_a.py`: Standalone LLM baseline using Parametric Chain-of-Thought.
+- `system_b.py`: Graph-RAG pipeline (Retrieval -> NER -> RE -> KG -> Traversal -> Generation).
+- `knowledge_graph.py`: Logic for spaCy-based entity extraction and NetworkX graph construction.
+
+### Retrieval & Indexing
+- `retrieval.py`: Local vector retrieval (all-mpnet-base-v2) using FAISS.
+- `retrieval_open_ai_embedding.py`: Cloud-based retrieval using OpenAI `text-embedding-3-small`.
+- `retrieval_gemini_embedding.py`: Cloud-based retrieval using Google Gemini embeddings.
+
+### Evaluation & Analysis
+- `run_experiments.py`: Master runner for Smoke, Pilot, Full (2,000 questions), and Ablation studies.
+- `evaluation.py`: Metrics implementation (EM, F1, ROUGE, Hallucination, RAGAs).
+- `calculate_correlations.py`: Statistical analysis of the Retrieval-Generation relationship.
+
+### Results
+- `results/`: Contains aggregate metrics (JSON) and per-instance CSVs for the 5.0M full run.
+- `THESIS_DOCUMENT.md`: A structured data-skeleton for populating the final thesis Word document.
+
+---
+
+## ⚙️ Setup & Reproduction
+
+### 1. Installation
+```bash
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
+
+### 2. Data Preparation (Local Index)
+The raw 5M passage index is **not** included in this repository due to size (~5GB). To generate it locally:
+```bash
+python retrieval.py --build-index --passages-limit 5000000
+```
+
+### 3. Running Experiments
+**Smoke Test (10 questions):**
+```bash
+python run_experiments.py --mode smoke --model ollama
+```
+
+**Full Thesis Evaluation (2,000 questions):**
+```bash
+python run_experiments.py --mode full --model ollama
+```
+
+---
+
+## ⚠️ Important Note on Data Files
+To keep the repository lean and compliant with GitHub file limits, the following directories are **ignored**:
+- `data/`: (Contains the 5M passage `.arrow` files and FAISS `.index`).
+- `cache/`: (Contains the LLM response caches).
+- `logs/`: (Contains execution logs).
+
+**Reproducibility:** All results reported in the thesis are preserved in the `results/` folder as CSV/JSON files.

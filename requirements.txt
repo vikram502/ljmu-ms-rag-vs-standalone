@@ -1,0 +1,25 @@
+# Core Science Stack
+numpy
+pandas
+scipy
+matplotlib
+scikit-learn
+
+# NLP and Graphs
+spacy
+networkx
+transformers
+datasets
+sentence-transformers
+ragas
+
+# Retrieval
+faiss-cpu
+
+# LLM Backends
+openai
+google-generativeai
+
+# Utilities
+tqdm
+pathlib

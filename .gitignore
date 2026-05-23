@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Data and Models (Large Files - Do NOT push to GitHub)
+data/
+*.index
+*.pkl
+*.arrow
+*.zip
+*.pdf
+
+# Cache and Logs
+cache/
+logs/
+.DS_Store
+
+# Result artifacts (optional - keep small JSON/CSV but exclude large binary outputs)
+# results/
+!results/*.csv
+!results/*.json
+!results/*.md
