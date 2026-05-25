@@ -1,0 +1,5 @@
+{
+  "n_samples": 100,
+  "DeBERTa_Faithfulness_Proxy": 0.12,
+  "note": "Computed as 1 - Hallucination_Freq using DeBERTa-v3 NLI entailment. Equivalent to RAGAs Faithfulness but using a local NLI model instead of LLM-as-judge."
+}

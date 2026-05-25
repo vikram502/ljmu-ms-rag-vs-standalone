@@ -1,0 +1,20 @@
+{
+  "em": {
+    "pearson_r": 0.2261,
+    "pearson_p": 0.0,
+    "spearman_r": 0.2333,
+    "spearman_p": 0.0
+  },
+  "f1": {
+    "pearson_r": 0.2929,
+    "pearson_p": 0.0,
+    "spearman_r": 0.3035,
+    "spearman_p": 0.0
+  },
+  "rougeL": {
+    "pearson_r": 0.306,
+    "pearson_p": 0.0,
+    "spearman_r": 0.3073,
+    "spearman_p": 0.0
+  }
+}

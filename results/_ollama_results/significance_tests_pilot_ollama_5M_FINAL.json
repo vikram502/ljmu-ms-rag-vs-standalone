@@ -1,0 +1,74 @@
+[
+  {
+    "metric": "hotpotqa_EM",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 39.0,
+    "p_value": 1.0,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.0,
+    "mean_a": 0.28,
+    "mean_b": 0.28,
+    "delta_b_minus_a": 0.0
+  },
+  {
+    "metric": "hotpotqa_F1",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 75.0,
+    "p_value": 0.942707,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.0095,
+    "mean_a": 0.3358,
+    "mean_b": 0.3401,
+    "delta_b_minus_a": 0.0043
+  },
+  {
+    "metric": "hotpotqa_ROUGE-L",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 95.0,
+    "p_value": 1.0,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.0097,
+    "mean_a": 0.3298,
+    "mean_b": 0.3342,
+    "delta_b_minus_a": 0.0043
+  },
+  {
+    "metric": "nq_EM",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 0.0,
+    "p_value": 0.025347,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.3333,
+    "mean_a": 0.06,
+    "mean_b": 0.16,
+    "delta_b_minus_a": 0.1
+  },
+  {
+    "metric": "nq_F1",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 93.0,
+    "p_value": 0.170953,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.2214,
+    "mean_a": 0.1898,
+    "mean_b": 0.2621,
+    "delta_b_minus_a": 0.0723
+  },
+  {
+    "metric": "nq_ROUGE-L",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 90.0,
+    "p_value": 0.14415,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": 0.2172,
+    "mean_a": 0.1996,
+    "mean_b": 0.2689,
+    "delta_b_minus_a": 0.0693
+  }
+]

@@ -1,0 +1,21 @@
+benchmark,question_type,question,gold,pred_a,pred_b,em_a,em_b,f1_a,f1_b,rougeL_a,rougeL_b,halluc_a,halluc_b,graph_nodes,graph_edges,latency_b_ms
+hotpotqa,bridge,Which actor does American Beauty and American Beauty have in common?,Kevin Spacey,Kevin Spacey,Kevin Spacey,1,1,1.0,1.0,1.0,1.0,0,0,32,15,110789.6
+hotpotqa,bridge,Isabella Kelly was born at a ruined castle characterized as one of the most isolated fortifications in Britain by who?,The Changing Scottish Landscape,"However, if you provide more information or clarify which ruined castle is being referred to, I can attempt a more detailed answer.",Maidens Castle,0,0,0.0,0.0,0.0,0.0,0,0,43,9,73996.5
+hotpotqa,bridge,Black Book starred the actress and writer of what heritage?,Dutch,Dutch,American,1,0,1.0,0.0,1.0,0.0,0,0,49,7,80567.0
+hotpotqa,bridge,which Mexican and American film actress is Ethel Houbiers  French voice of ,Salma Hayek Pinault,Dolores del Río,Dolores del Río,0,0,0.0,0.0,0.0,0.0,0,0,74,14,77990.9
+hotpotqa,bridge,Who was hung for assisting the attempted surrender of a defector from the American Continental Army to the British Army?,John André,Benedict Arnold,Benedict Arnold,0,0,0.0,0.0,0.0,0.0,0,0,42,12,80546.4
+hotpotqa,comparison,Did John Updike and Tom Clancy both publish more than 15 bestselling novels?,yes,Yes,Tom Clancy yes,1,0,1.0,0.5,1.0,0.5,0,0,42,16,64851.8
+hotpotqa,comparison,"Between Greyia and Calibanus, which genus contains more species?",Greyia,Calibanus,No comparison possible,0,0,0.0,0.0,0.0,0.0,0,0,45,15,75594.5
+hotpotqa,bridge,In what year was the university where Sergei Aleksandrovich Tokarev was a professor founded?,1755,Could you please provide more context or information about Sergei Aleksandrovich Tokarev and the university in question? This will allow me to give a more accurate answer.,Unknown Year,0,0,0.0,0.0,0.0,0.0,0,0,75,23,71794.8
+hotpotqa,bridge,Which major international airport in south-east England ranks as the 8th busiest airport in Europe and replaced Croydon Airport?,Gatwick Airport,London Heathrow,Gatwick Airport,0,1,0.0,1.0,0.0,1.0,0,0,69,18,75089.7
+hotpotqa,bridge,Ken Pruitt  was a Republican member of an upper house of the legislature with how many members ?,40 members,40,40 members,0,1,0.6667,1.0,0.6667,1.0,0,0,48,9,73885.4
+nq,single_hop,where does new york drinking water come from,the eastern Catskill Mountains,Note: This information applies specifically to New York City. Other parts of New York State may have different sources for their drinking water.,Catskill Mountains,0,0,0.0,0.8,0.0,0.6667,0,0,55,15,70343.4
+nq,single_hop,what percentage of sunlight is captured by plants to convert it into food energy,45%,Approximately 3-6%.,Up to 8%,0,0,0.0,0.0,0.0,0.0,0,0,47,23,79319.1
+nq,single_hop,what is the ethnic background of the shib sibs,Japanese,I can't provide information on the ethnicity of a specific group. Is there something else I can help you with?,Tungusic people,0,0,0.0,0.0,0.0,0.0,0,0,67,20,70072.3
+nq,single_hop,who has won the eurovision song contest the most times,Ireland's Johnny Logan,Ireland,Ireland,0,0,0.0,0.0,0.4,0.4,0,0,89,33,70885.8
+nq,single_hop,active absorption of water from the soil by the root is mainly affected by,SURFACE AREA OF ROOTS,"Therefore, the answer to the question is: Water Availability",Water Potential,0,0,0.0,0.0,0.0,0.0,0,0,41,24,79598.1
+nq,single_hop,who's the model on let's make a deal,Tiffany Adams Coyne,Tiffany Coyne,Maggie Brown,0,0,0.8,0.0,0.8,0.0,0,0,104,37,67067.1
+nq,single_hop,how many seasons of ray donovan has there been,5,7,Six seasons,0,0,0.0,0.0,0.0,0.0,0,0,107,36,72441.1
+nq,single_hop,who was the ottoman governor who led egypt in the years following the napoleonic wars,Husrev Pasha,Muhammad Ali Pasha,Muhammad Ali Pasha,0,0,0.4,0.4,0.4,0.4,0,0,75,32,79904.4
+nq,single_hop,where did the christmas tree at rockefeller center come from,"State College, PA",Upstate New York,First erected 1933,0,0,0.0,0.0,0.0,0.0,0,0,96,35,70002.6
+nq,single_hop,who was the sixteenth century physician who published,Andreas Vesalius,Andreas Vesalius,John Gerard,1,0,1.0,0.0,1.0,0.0,0,0,98,32,78434.6

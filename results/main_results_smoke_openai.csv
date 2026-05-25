@@ -1,0 +1,21 @@
+benchmark,question_type,question,gold,pred_a,pred_b,em_a,em_b,f1_a,f1_b,rougeL_a,rougeL_b,halluc_a,halluc_b,graph_nodes,graph_edges,latency_b_ms
+hotpotqa,bridge,Which actor does American Beauty and American Beauty have in common?,Kevin Spacey,Kevin Spacey,Kevin Spacey,1,1,1.0,1.0,1.0,1.0,1,1,42,13,20133.7
+hotpotqa,bridge,Isabella Kelly was born at a ruined castle characterized as one of the most isolated fortifications in Britain by who?,The Changing Scottish Landscape,Final answer: Sir Walter Scott,Unknown,0,0,0.0,0.0,0.0,0.0,1,1,46,15,15171.7
+hotpotqa,bridge,Black Book starred the actress and writer of what heritage?,Dutch,Dutch,Dutch,1,1,1.0,1.0,1.0,1.0,1,1,74,20,14911.5
+hotpotqa,bridge,which Mexican and American film actress is Ethel Houbiers  French voice of ,Salma Hayek Pinault,Final answer: Not applicable (or unclear),Jennifer Aniston,0,0,0.0,0.0,0.0,0.0,1,1,77,30,18258.1
+hotpotqa,bridge,Who was hung for assisting the attempted surrender of a defector from the American Continental Army to the British Army?,John André,John André,Major André,1,0,1.0,0.5,1.0,0.5,1,1,54,15,15484.8
+hotpotqa,comparison,Did John Updike and Tom Clancy both publish more than 15 bestselling novels?,yes,No,No,0,0,0.0,0.0,0.0,0.0,1,1,45,12,16616.7
+hotpotqa,comparison,"Between Greyia and Calibanus, which genus contains more species?",Greyia,Calibanus,Greyia,0,1,0.0,1.0,0.0,1.0,1,1,41,15,16081.1
+hotpotqa,bridge,In what year was the university where Sergei Aleksandrovich Tokarev was a professor founded?,1755,1755,1804,1,0,1.0,0.0,1.0,0.0,1,1,65,17,17801.8
+hotpotqa,bridge,Which major international airport in south-east England ranks as the 8th busiest airport in Europe and replaced Croydon Airport?,Gatwick Airport,London Gatwick Airport,Gatwick Airport,0,1,0.8,1.0,0.8,1.0,1,1,72,24,15564.6
+hotpotqa,bridge,Ken Pruitt  was a Republican member of an upper house of the legislature with how many members ?,40 members,40 members,38 members,1,0,1.0,0.5,1.0,0.5,1,1,60,18,15377.1
+nq,single_hop,where does new york drinking water come from,the eastern Catskill Mountains,Reservoirs (Croton and Delaware systems),Catskill Mountains watershed,0,0,0.0,0.6667,0.0,0.5714,0,1,56,20,15724.1
+nq,single_hop,what percentage of sunlight is captured by plants to convert it into food energy,45%,1-2%,50%,0,0,0.0,0.0,0.0,0.0,1,1,58,29,14973.1
+nq,single_hop,what is the ethnic background of the shib sibs,Japanese,Japanese,Japanese,1,1,1.0,1.0,1.0,1.0,1,1,80,20,18735.0
+nq,single_hop,who has won the eurovision song contest the most times,Ireland's Johnny Logan,Ireland,Ireland,0,0,0.0,0.0,0.4,0.4,0,1,97,40,16391.7
+nq,single_hop,active absorption of water from the soil by the root is mainly affected by,SURFACE AREA OF ROOTS,Concentration of solutes in root cells,root architecture,0,0,0.2,0.0,0.4,0.3333,0,1,38,20,17309.1
+nq,single_hop,who's the model on let's make a deal,Tiffany Adams Coyne,Tiffany Coyne,Tiffany Coyne,0,0,0.8,0.8,0.8,0.8,1,1,78,26,16076.3
+nq,single_hop,how many seasons of ray donovan has there been,5,7,7 seasons,0,0,0.0,0.0,0.0,0.0,1,1,108,33,15258.4
+nq,single_hop,who was the ottoman governor who led egypt in the years following the napoleonic wars,Husrev Pasha,Muhammad Ali Pasha,Muhammad Ali Pasha,0,0,0.4,0.4,0.4,0.4,1,1,75,33,15670.9
+nq,single_hop,where did the christmas tree at rockefeller center come from,"State College, PA",Northeastern United States,Various locations,0,0,0.0,0.0,0.3333,0.0,1,1,90,27,14945.8
+nq,single_hop,who was the sixteenth century physician who published,Andreas Vesalius,Andreas Vesalius,Andreas Vesalius,1,1,1.0,1.0,1.0,1.0,1,1,76,26,15563.8

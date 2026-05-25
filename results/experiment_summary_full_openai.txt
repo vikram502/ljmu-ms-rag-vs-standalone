@@ -1,0 +1,31 @@
+============================================================
+GRAPH-RAG EXPERIMENT SUMMARY
+Timestamp: 2026-05-20 02:31:26
+============================================================
+
+CONFIGURATION:
+  Mode:    full
+  Model:   openai
+  Suffix:  None
+  Samples: 1000 per benchmark
+
+EXECUTION TIME:
+  Total Duration: 17.74 minutes (0.30 hours)
+
+RESULTS: HOTPOTQA
+  System A EM: 0.3460
+  System B EM: 0.3060
+
+RESULTS: NATURAL QUESTIONS
+  System A EM: 0.2580
+  System B EM: 0.2510
+
+SIGNIFICANCE TESTS:
+  hotpotqa_EM                    p=0.001362 sig=True
+  hotpotqa_F1                    p=0.000002 sig=True
+  hotpotqa_ROUGE-L               p=0.000004 sig=True
+  hotpotqa_Hallucination_Freq    p=0.000075 sig=True
+  nq_EM                          p=0.573943 sig=False
+  nq_F1                          p=0.043872 sig=False
+  nq_ROUGE-L                     p=0.009014 sig=False
+  nq_Hallucination_Freq          p=0.000015 sig=True

@@ -1,0 +1,22 @@
+============================================================
+GRAPH-RAG EXPERIMENT SUMMARY
+Timestamp: 2026-05-16 21:35:52
+============================================================
+
+CONFIGURATION:
+  Mode:    smoke
+  Model:   openai
+  Suffix:  None
+  Samples: 10 per benchmark
+
+EXECUTION TIME:
+  Total Duration: 5.71 minutes (0.10 hours)
+
+RESULTS: HOTPOTQA
+  System A EM: 0.5000
+  System B EM: 0.4000
+
+RESULTS: NATURAL QUESTIONS
+  System A EM: 0.2000
+  System B EM: 0.2000
+

@@ -1,0 +1,42 @@
+{
+  "hotpotqa": {
+    "system_a": {
+      "EM": 0.5,
+      "F1": 0.58,
+      "ROUGE-1": 0.58,
+      "ROUGE-2": 0.3667,
+      "ROUGE-L": 0.58,
+      "n": 10,
+      "Hallucination_Freq": 1.0
+    },
+    "system_b": {
+      "EM": 0.4,
+      "F1": 0.5,
+      "ROUGE-1": 0.5,
+      "ROUGE-2": 0.2,
+      "ROUGE-L": 0.5,
+      "n": 10,
+      "Hallucination_Freq": 1.0
+    }
+  },
+  "nq": {
+    "system_a": {
+      "EM": 0.2,
+      "F1": 0.34,
+      "ROUGE-1": 0.4333,
+      "ROUGE-2": 0.1,
+      "ROUGE-L": 0.4333,
+      "n": 10,
+      "Hallucination_Freq": 0.7
+    },
+    "system_b": {
+      "EM": 0.2,
+      "F1": 0.3867,
+      "ROUGE-1": 0.4505,
+      "ROUGE-2": 0.14,
+      "ROUGE-L": 0.4505,
+      "n": 10,
+      "Hallucination_Freq": 1.0
+    }
+  }
+}

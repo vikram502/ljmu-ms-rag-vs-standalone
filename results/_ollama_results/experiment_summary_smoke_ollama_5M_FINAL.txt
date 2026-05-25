@@ -1,0 +1,22 @@
+============================================================
+GRAPH-RAG EXPERIMENT SUMMARY
+Timestamp: 2026-04-26 02:17:47
+============================================================
+
+CONFIGURATION:
+  Mode:    smoke
+  Model:   ollama
+  Suffix:  5M_FINAL
+  Samples: 10 per benchmark
+
+EXECUTION TIME:
+  Total Duration: 0.17 minutes (0.00 hours)
+
+RESULTS: HOTPOTQA
+  System A EM: 0.3000
+  System B EM: 0.3000
+
+RESULTS: NATURAL QUESTIONS
+  System A EM: 0.1000
+  System B EM: 0.0000
+

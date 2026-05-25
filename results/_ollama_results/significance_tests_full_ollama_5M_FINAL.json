@@ -1,0 +1,98 @@
+[
+  {
+    "metric": "hotpotqa_EM",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 5988.5,
+    "p_value": 0.0,
+    "significant": true,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.1902,
+    "mean_a": 0.228,
+    "mean_b": 0.144,
+    "delta_b_minus_a": -0.084
+  },
+  {
+    "metric": "hotpotqa_F1",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 29651.5,
+    "p_value": 3e-06,
+    "significant": true,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.1453,
+    "mean_a": 0.3032,
+    "mean_b": 0.2387,
+    "delta_b_minus_a": -0.0645
+  },
+  {
+    "metric": "hotpotqa_ROUGE-L",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 36180.5,
+    "p_value": 1e-06,
+    "significant": true,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.1515,
+    "mean_a": 0.3136,
+    "mean_b": 0.2464,
+    "delta_b_minus_a": -0.0672
+  },
+  {
+    "metric": "hotpotqa_Hallucination_Freq",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 3037.5,
+    "p_value": 0.000144,
+    "significant": true,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.1211,
+    "mean_a": 0.952,
+    "mean_b": 0.908,
+    "delta_b_minus_a": -0.044
+  },
+  {
+    "metric": "nq_EM",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 6438.0,
+    "p_value": 0.057339,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.0602,
+    "mean_a": 0.178,
+    "mean_b": 0.153,
+    "delta_b_minus_a": -0.025
+  },
+  {
+    "metric": "nq_F1",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 44408.5,
+    "p_value": 0.219581,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.0378,
+    "mean_a": 0.2813,
+    "mean_b": 0.2654,
+    "delta_b_minus_a": -0.0159
+  },
+  {
+    "metric": "nq_ROUGE-L",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 56034.0,
+    "p_value": 0.578669,
+    "significant": false,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.0136,
+    "mean_a": 0.2862,
+    "mean_b": 0.2806,
+    "delta_b_minus_a": -0.0057
+  },
+  {
+    "metric": "nq_Hallucination_Freq",
+    "test": "Wilcoxon signed-rank",
+    "statistic": 3465.0,
+    "p_value": 0.0,
+    "significant": true,
+    "alpha_corrected": 0.002777777777777778,
+    "cohens_d": -0.2015,
+    "mean_a": 0.954,
+    "mean_b": 0.874,
+    "delta_b_minus_a": -0.08
+  }
+]
