@@ -1,0 +1,9 @@
+{
+  "n_matched": 500,
+  "Title_Recall@3": 0.222,
+  "Title_Precision@3": 0.148,
+  "Title_Recall@5": 0.222,
+  "Title_Precision@5": 0.0888,
+  "Title_Recall@10": 0.222,
+  "Title_Precision@10": 0.0444
+}

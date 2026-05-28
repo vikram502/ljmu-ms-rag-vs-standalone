@@ -1,0 +1,6 @@
+{
+  "n_samples": 100,
+  "RAGAs_Answer_Relevancy_System_A": 0.2841,
+  "RAGAs_Faithfulness_System_A": null,
+  "note": "Faithfulness skipped: System A caches have no kg_context (standalone, no retrieval)."
+}

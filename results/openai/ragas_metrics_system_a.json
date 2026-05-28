@@ -1,0 +1,6 @@
+{
+  "n_samples": 100,
+  "RAGAs_Answer_Relevancy": 0.3696,
+  "RAGAs_Faithfulness": null,
+  "note": "Faithfulness skipped: no non-empty contexts (kg_context) found in caches."
+}

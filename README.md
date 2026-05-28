@@ -60,6 +60,39 @@ python run_experiments.py --mode smoke --model ollama
 python run_experiments.py --mode full --model ollama
 ```
 
+### 4. OpenAI thesis-gap deliverables (MS-MARCO + RAGAS + retrieval quality)
+This script produces the three missing OpenAI evaluation deliverables under `results/_openai_results/`:
+
+```bash
+python3 fill_thesis_gaps_openai.py
+```
+
+#### RAGAS generations (cost vs stability)
+You can control how many judge generations are requested for RAGAS answer relevancy (higher = more stable, more tokens). Default is **3**.
+
+```bash
+RAGAS_N_GENERATIONS=1 python3 fill_thesis_gaps_openai.py
+```
+
+```bash
+RAGAS_N_GENERATIONS=3 python3 fill_thesis_gaps_openai.py
+```
+
+The scripts set `answer_relevancy.strictness` to match `RAGAS_N_GENERATIONS` and use RAGAS `LangchainLLMWrapper(bypass_n=True)` so multiple generations are obtained via batched prompts (avoids chat models returning only one completion when OpenAI `n>1` is requested).
+
+### Ollama thesis-gap deliverables
+MS-MARCO retrieval uses the Ollama FAISS index at `data/_ollama/wiki_faiss.index` (with `data/_ollama/passages_meta.pkl`).
+
+Reads `results/_ollama_results/main_results_full_ollama_5M_FINAL.csv` and writes gap outputs to `results/_ollama_results/`, including:
+- `ragas_metrics_ollama_5M_FINAL_system_a.json` (answer relevancy; faithfulness N/A)
+- `ragas_metrics_ollama_5M_FINAL_system_b.json` (answer relevancy + faithfulness)
+
+```bash
+RAGAS_N_GENERATIONS=1 python3 fill_thesis_gaps_ollama.py
+```
+
+Requires `OPENAI_API_KEY` for the RAGAS judge (gpt-4o-mini), even though main experiments used Ollama.
+
 ---
 
 ## ⚠️ Important Note on Data Files
