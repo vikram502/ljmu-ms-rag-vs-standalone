@@ -31,7 +31,7 @@ The project evaluates a **Graph-enhanced Retrieval-Augmented Generation (Graph-R
 
 ### Results
 - `results/`: Contains aggregate metrics (JSON) and per-instance CSVs for the 5.0M full run.
-- `THESIS_DOCUMENT.md`: A structured data-skeleton for populating the final thesis Word document.
+- `documentation/THESIS_DOCUMENT.md`: A structured data-skeleton for populating the final thesis Word document.
 
 ---
 
@@ -43,21 +43,51 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
-### 2. Data Preparation (Local Index)
-The raw 5M passage index is **not** included in this repository due to size (~5GB). To generate it locally:
+### 2. Data Preparation
+
+**Local FAISS index** (for Ollama runs) — ~5GB, takes 4–8 hours to build:
 ```bash
 python retrieval.py --build-index --passages-limit 5000000
 ```
 
+**OpenAI FAISS shards** (for OpenAI runs) — if the sharded index under `data/wiki_faiss_openai_*` does not yet exist, build it via `retrieval_open_ai_embedding.py` with your `OPENAI_API_KEY` set.
+
 ### 3. Running Experiments
-**Smoke Test (10 questions):**
+
+The runner supports four backends: `ollama` (free, default), `openai`, `gemini`, and `huggingface`.
+
+#### Ollama (free, local)
 ```bash
+# Smoke test — 10 questions, ~5 min
 python run_experiments.py --mode smoke --model ollama
+
+# Full thesis evaluation — 1,000 questions per benchmark, ~3 hours
+python run_experiments.py --mode full --model ollama
 ```
 
-**Full Thesis Evaluation (2,000 questions):**
+#### OpenAI (GPT-4o-mini, ~$6 per 1,000 questions)
+Set your API key first:
 ```bash
-python run_experiments.py --mode full --model ollama
+export OPENAI_API_KEY=sk-...
+```
+
+```bash
+# Smoke test
+python run_experiments.py --mode smoke --model openai
+
+# Full thesis evaluation
+python run_experiments.py --mode full --model openai
+```
+
+> **Cost estimate:** smoke ≈ $0.01 · pilot ≈ $0.30 · full ≈ $12
+
+#### Other options
+```bash
+# Skip slow DeBERTa NLI metrics (recommended on macOS for smoke/pilot)
+python run_experiments.py --mode smoke --model ollama --no-halluc
+
+# Ablation study only (7 k×depth configurations, 200 HotpotQA questions)
+python run_experiments.py --mode ablation --model ollama --ablation-only
 ```
 
 ### 4. OpenAI thesis-gap deliverables (MS-MARCO + RAGAS + retrieval quality)
