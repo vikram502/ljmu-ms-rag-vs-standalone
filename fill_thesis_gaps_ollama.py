@@ -464,4 +464,3 @@ if __name__ == "__main__":
     print(f"  Retrieval Quality A: {'✓ Done' if retrieval_a else '❌ Failed'}")
     print(f"  Retrieval Quality B: {'✓ Done' if retrieval_b else '❌ Failed'}")
     print(f"\n  All results saved to {OLLAMA_RESULTS_DIR}/")
-    print("  Ready for Chapter 5!")
