@@ -4,7 +4,7 @@ from pathlib import Path
 
 def prime_ablation_caches():
     # 1. Load the main System B cache from your 23-hour run
-    main_cache_path = "cache/system_b_hotpotqa_full_ollama_5M_FINAL_cache.json"
+    main_cache_path = "cache/system_b_hotpotqa_full_llama31_8b_5M_FINAL_cache.json"
     if not os.path.exists(main_cache_path):
         print(f"Main cache not found at {main_cache_path}")
         return
@@ -20,7 +20,7 @@ def prime_ablation_caches():
     configs = [(3, 1)] 
     
     for k, depth in configs:
-        abl_cache_path = f"cache/ablation_k{k}_d{depth}_ollama_cache.json"
+        abl_cache_path = f"cache/ablation_k{k}_d{depth}_llama31_8b_cache.json"
         
         # Load existing ablation cache if it exists
         existing_abl = {}

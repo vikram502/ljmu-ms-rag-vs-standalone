@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-fill_thesis_gaps_openai.py — Generate the three missing OpenAI evaluation deliverables
+fill_thesis_gaps_gpt4o_mini.py — Generate the three missing GPT-4o-mini evaluation deliverables
 
 1️⃣ MS‑MARCO retrieval quality (Precision@k, Recall@k, MRR@10)
 2️⃣ RAGAs Faithfulness & Answer Relevancy (using all OpenAI cache files)
 3️⃣ Retrieval quality for main experiments (HotpotQA & NQ title precision/recall)
 
-All results are saved under `results/_openai_results/` to keep them separate from the Ollama outputs.
+All results are saved under `results/gpt-4o-mini_results/` to keep them separate from the Ollama outputs.
 """
 
 import os
@@ -30,7 +30,7 @@ from retrieval_open_ai_embedding import get_retriever
 # ---------------------------------------------------------------------------
 
 def ensure_output_dir():
-    out_dir = Path("results/_openai_results")
+    out_dir = Path("results/gpt-4o-mini_results")
     out_dir.mkdir(parents=True, exist_ok=True)
     return out_dir
 
@@ -99,14 +99,14 @@ def run_msmarco_evaluation_openai(n_queries: int = 200):
 # ---------------------------------------------------------------------------
 
 def collect_openai_cache_data(system_prefix: str = ""):
-    """Load `*_openai_cache.json` files. If system_prefix is provided
+    """Load `*_gpt4o_mini_cache.json` files. If system_prefix is provided
     (e.g. "system_a" or "system_b"), only caches for that system are loaded.
     Returns a list of records with question, answer, ground_truth, contexts.
     """
     cache_dir = Path("cache")
     records = []
     # Load CSV mapping of question to gold answer
-    csv_path = Path("results/main_results_full_openai.csv")
+    csv_path = Path("results/gpt-4o-mini_results/main_results_full_gpt4o_mini.csv")
     csv_gold_map = {}
     if csv_path.exists():
         df_csv = pd.read_csv(csv_path)
@@ -115,7 +115,7 @@ def collect_openai_cache_data(system_prefix: str = ""):
             gold_val = row.get("gold")
             if q_text:
                 csv_gold_map[q_text] = gold_val
-    pattern = f"{system_prefix}_*_openai_cache.json" if system_prefix else "*_openai_cache.json"
+    pattern = f"{system_prefix}_*_gpt4o_mini_cache.json" if system_prefix else "*_gpt4o_mini_cache.json"
     for p in cache_dir.glob(pattern):
         print(f"Loading cache {p.name}")
         with p.open() as f:
@@ -221,7 +221,7 @@ def run_ragas_evaluation_openai(system_prefix: str = "", n_samples: int = 100):
     except Exception as e:
         print(f"RAGAs not available ({e}); using DeBERTa faithfulness proxy.")
         # Fallback: use hallucination columns from the CSV (halluc_a or halluc_b)
-        csv_path = Path("results/main_results_full_openai.csv")
+        csv_path = Path("results/gpt-4o-mini_results/main_results_full_gpt4o_mini.csv")
         faith_proxy = None
         if csv_path.exists():
             df_csv = pd.read_csv(csv_path)
@@ -264,8 +264,8 @@ def run_retrieval_quality_analysis_openai():
         return None
     cache_dir = Path("cache")
     systems = [
-        ("system_a", "system_a_hotpotqa_full_openai_cache.json", "system_a_nq_full_openai_cache.json"),
-        ("system_b", "system_b_hotpotqa_full_openai_cache.json", "system_b_nq_full_openai_cache.json"),
+        ("system_a", "system_a_hotpotqa_full_gpt4o_mini_cache.json", "system_a_nq_full_gpt4o_mini_cache.json"),
+        ("system_b", "system_b_hotpotqa_full_gpt4o_mini_cache.json", "system_b_nq_full_gpt4o_mini_cache.json"),
     ]
     overall_results = {}
     for label, hotpot_name, nq_name in systems:
@@ -350,4 +350,4 @@ if __name__ == "__main__":
     for sys, res in ragas_results.items():
         print(f"RAGAs ({sys}): {'✓' if res else '✗'}")
     print(f"Retrieval Quality: {'✓' if retrieval else '✗'}")
-    print("All OpenAI results are stored in `results/_openai_results/`.")
+    print("All OpenAI results are stored in `results/gpt-4o-mini_results/`.")

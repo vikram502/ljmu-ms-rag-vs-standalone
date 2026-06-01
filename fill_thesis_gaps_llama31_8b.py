@@ -1,5 +1,5 @@
 """
-fill_thesis_gaps_ollama.py — Complete the 3 Missing Thesis Deliverables (Ollama run)
+fill_thesis_gaps_llama31_8b.py — Complete the 3 Missing Thesis Deliverables (Llama 3.1 8B run)
 
 1. MS MARCO Retrieval Evaluation (Precision@k, Recall@k, MRR@10)
 2. RAGAs Faithfulness & Answer Relevancy (System B with kg_context; System A answer relevancy only)
@@ -8,10 +8,10 @@ fill_thesis_gaps_ollama.py — Complete the 3 Missing Thesis Deliverables (Ollam
 RAGAS uses OpenAI as the judge LLM (gpt-4o-mini) — set OPENAI_API_KEY before running.
 
 Usage:
-  python fill_thesis_gaps_ollama.py
+  python fill_thesis_gaps_llama31_8b.py
 
 Optional:
-  RAGAS_N_GENERATIONS=1 python fill_thesis_gaps_ollama.py
+  RAGAS_N_GENERATIONS=1 python fill_thesis_gaps_llama31_8b.py
 """
 
 import json
@@ -23,7 +23,7 @@ import pandas as pd
 from pathlib import Path
 from datasets import load_from_disk
 
-OLLAMA_RESULTS_DIR = Path("results/_ollama_results")
+OLLAMA_RESULTS_DIR = Path("results/llama-3.1-8b_results")
 OLLAMA_DATA_DIR = Path("data/_ollama")
 OLLAMA_FAISS_INDEX = OLLAMA_DATA_DIR / "wiki_faiss.index"
 OLLAMA_FAISS_META = OLLAMA_DATA_DIR / "passages_meta.pkl"
@@ -156,18 +156,18 @@ def run_ragas_evaluation(n_samples=100):
     print("GAP 2: RAGAs FAITHFULNESS & ANSWER RELEVANCY")
     print("=" * 60)
 
-    csv_path = OLLAMA_RESULTS_DIR / "main_results_full_ollama_5M_FINAL.csv"
+    csv_path = OLLAMA_RESULTS_DIR / "main_results_full_llama31_8b_5M_FINAL.csv"
     if not csv_path.exists():
         print(f"  ❌ Results CSV not found: {csv_path}")
-        print("     Expected under results/_ollama_results/ from your full Ollama run.")
+        print("     Expected under results/llama-3.1-8b_results/ from your full Ollama run.")
         return None
 
     df = pd.read_csv(csv_path)
 
     # We need System B's context. Check if we have cached results with kg_context
     cache_files = [
-        "cache/system_b_hotpotqa_full_ollama_5M_FINAL_cache.json",
-        "cache/system_b_nq_full_ollama_5M_FINAL_cache.json"
+        "cache/system_b_hotpotqa_full_llama31_8b_5M_FINAL_cache.json",
+        "cache/system_b_nq_full_llama31_8b_5M_FINAL_cache.json"
     ]
 
     contexts_available = False
@@ -230,7 +230,7 @@ def run_ragas_evaluation(n_samples=100):
         return round(float(result.get(key, 0)), 4)
 
     # System A check
-    system_a_cache_file = "cache/system_a_hotpotqa_full_ollama_5M_FINAL_cache.json"
+    system_a_cache_file = "cache/system_a_hotpotqa_full_llama31_8b_5M_FINAL_cache.json"
     system_a_available = Path(system_a_cache_file).exists()
 
     # System B: Sample for RAGAs (it's expensive — uses LLM-as-judge)
@@ -275,7 +275,7 @@ def run_ragas_evaluation(n_samples=100):
         }
         print("    System A Answer Relevancy:", ragas_results_a["RAGAs_Answer_Relevancy_System_A"])
         # Save System A results
-        out_path_a = ensure_output_dir() / "ragas_metrics_ollama_5M_FINAL_system_a.json"
+        out_path_a = ensure_output_dir() / "ragas_metrics_llama31_8b_5M_FINAL_system_a.json"
         out_path_a.write_text(json.dumps(ragas_results_a, indent=2))
         print(f"\n  ✓ Saved System A RAGAs to {out_path_a}")
     else:
@@ -312,7 +312,7 @@ def run_ragas_evaluation(n_samples=100):
         for k, v in ragas_results.items():
             print(f"    {k}: {v}")
 
-        out_path = ensure_output_dir() / "ragas_metrics_ollama_5M_FINAL_system_b.json"
+        out_path = ensure_output_dir() / "ragas_metrics_llama31_8b_5M_FINAL_system_b.json"
         out_path.write_text(json.dumps(ragas_results, indent=2))
         print(f"\n  ✓ Saved System B RAGAs to {out_path}")
         return ragas_results
@@ -349,7 +349,7 @@ def run_ragas_fallback(df, cached_contexts, n_samples=100):
     print(f"    DeBERTa Faithfulness Proxy: {faithfulness_proxy}")
     print(f"    (This is 1 - Hallucination_Freq = 1 - {float(np.mean(halluc_b)):.4f})")
 
-    out_path = ensure_output_dir() / "ragas_metrics_ollama_5M_FINAL_system_b.json"
+    out_path = ensure_output_dir() / "ragas_metrics_llama31_8b_5M_FINAL_system_b.json"
     out_path.write_text(json.dumps(results, indent=2))
     print(f"\n  ✓ Saved System B RAGAs (fallback) to {out_path}")
     return results
@@ -378,7 +378,7 @@ def run_retrieval_quality_analysis(system="system_b"):
         return None
 
     # Load cached results for the selected system
-    cache_path = f"cache/{system}_hotpotqa_full_ollama_5M_FINAL_cache.json"
+    cache_path = f"cache/{system}_hotpotqa_full_llama31_8b_5M_FINAL_cache.json"
     if not Path(cache_path).exists():
         print(f"  ❌ Cache not found for {system}: {cache_path}")
         return None
@@ -433,7 +433,7 @@ def run_retrieval_quality_analysis(system="system_b"):
     for metric, val in summary.items():
         print(f"  {metric:<25} {val:>10.4f}")
 
-    out_path = ensure_output_dir() / f"retrieval_quality_ollama_5M_FINAL_{system}.json"
+    out_path = ensure_output_dir() / f"retrieval_quality_llama31_8b_5M_FINAL_{system}.json"
     out_path.write_text(json.dumps({"n_matched": matched, **summary}, indent=2))
     print(f"\n  ✓ Saved to {out_path}")
     return summary

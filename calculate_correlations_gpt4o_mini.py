@@ -9,8 +9,8 @@ def calculate_correlations():
     print("Calculating Retrieval-Generation Correlations (OpenAI)...")
 
     # 1. Load Data
-    csv_path = "results/_openai_results/main_results_full_openai.csv"
-    cache_path = "cache/system_b_hotpotqa_full_openai_cache.json"
+    csv_path = "results/gpt-4o-mini_results/main_results_full_gpt4o_mini.csv"
+    cache_path = "cache/system_b_hotpotqa_full_gpt4o_mini_cache.json"
 
     if not Path(csv_path).exists() or not Path(cache_path).exists():
         print("❌ Required results files not found.")
@@ -91,7 +91,7 @@ def calculate_correlations():
         print(f"{metric.upper():<10} {res['pearson_r']:<12} {res['pearson_p']:<12} {res['spearman_r']:<12}")
 
     # Save results
-    out_path = "results/_openai_results/correlations_openai.json"
+    out_path = "results/gpt-4o-mini_results/correlations_gpt4o_mini.json"
     with open(out_path, "w") as f:
         json.dump(results, f, indent=2)
     print(f"\n✓ Results saved to {out_path}")

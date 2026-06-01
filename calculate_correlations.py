@@ -9,8 +9,8 @@ def calculate_correlations():
     print("Calculating Retrieval-Generation Correlations...")
     
     # 1. Load Data
-    csv_path = "results/main_results_full_ollama_5M_FINAL.csv"
-    cache_path = "cache/system_b_hotpotqa_full_ollama_5M_FINAL_cache.json"
+    csv_path = "results/llama-3.1-8b_results/main_results_full_llama31_8b_5M_FINAL.csv"
+    cache_path = "cache/system_b_hotpotqa_full_llama31_8b_5M_FINAL_cache.json"
     
     if not Path(csv_path).exists() or not Path(cache_path).exists():
         print("❌ Required results files not found.")
